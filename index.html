@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokédex Ultimate</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #e9e1ca;
+  color: #26352b;
+}
+
+header {
+  background: #b83232;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 8px solid #762525;
+}
+
+header h1 {
+  letter-spacing: 3px;
+  font-size: 30px;
+}
+
+header p {
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.panel {
+  background: #f8f2df;
+  border: 4px solid #26352b;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 6px 6px 0 #26352b;
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  min-width: 200px;
+  padding: 13px;
+  border: 2px solid #26352b;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  background: #376b4a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #254b34;
+}
+
+#mensaje {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+#resultado {
+  display: none;
+  margin-top: 25px;
+}
+
+.pokemon-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.pokemon-card img {
+  width: 100%;
+  max-width: 280px;
+  background: #e4dfc9;
+  border: 3px solid #26352b;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.numero {
+  color: #777;
+  font-weight: bold;
+}
+
+.nombre {
+  font-size: 32px;
+  text-transform: capitalize;
+  margin: 8px 0;
+}
+
+.tipos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.tipo {
+  background: #376b4a;
+  color: white;
+  padding: 7px 13px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.descripcion {
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.dato {
+  background: #e9e1ca;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.dato strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.lista {
+  margin-top: 15px;
+  line-height: 1.8;
+}
+
+.secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.seccion {
+  background: #26352b;
+  color: white;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #526052;
+}
+
+@media(max-width: 650px) {
+  .pokemon-card {
+    grid-template-columns: 1fr;
+  }
+
+  .pokemon-card img {
+    margin: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>POKÉDEX ULTIMATE</h1>
+  <p>El universo Pokémon en un solo lugar</p>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h2>Buscar Pokémon</h2>
+
+    <div class="search">
+      <input
+        type="text"
+        id="busqueda"
+        placeholder="Nombre o número de Pokémon..."
+      >
+
+      <button onclick="buscarPokemon()">BUSCAR</button>
+    </div>
+
+    <p id="mensaje"></p>
+
+    <div id="resultado"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Explorar Pokédex</h2>
+
+    <div class="secciones">
+      <div class="seccion">Pokémon</div>
+      <div class="seccion">Personajes</div>
+      <div class="seccion">Tipos</div>
+      <div class="seccion">Objetos</div>
+      <div class="seccion">Movimientos</div>
+      <div class="seccion">Habilidades</div>
+      <div class="seccion">Regiones</div>
+      <div class="seccion">Lugares</div>
+      <div class="seccion">Evoluciones</div>
+      <div class="seccion">Bayas</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  POKÉDEX ULTIMATE · Proyecto en desarrollo
+</footer>
+
+<script>
+
+// PEGAR AQUÍ LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT
+const API_URL = "PEGAR_URL_DE_APPS_SCRIPT";
+
+function buscarPokemon() {
+  const nombre = document.getElementById("busqueda").value
+    .trim()
+    .toLowerCase();
+
+  const mensaje = document.getElementById("mensaje");
+  const resultado = document.getElementById("resultado");
+
+  if (!nombre) {
+    mensaje.textContent = "Ingresá un nombre o número.";
+    return;
+  }
+
+  if (API_URL === "PEGAR_URL_DE_APPS_SCRIPT") {
+    mensaje.textContent = "Primero tenés que conectar Apps Script.";
+    return;
+  }
+
+  mensaje.textContent = "Buscando Pokémon...";
+  resultado.style.display = "none";
+
+  const callback = "pokemonCallback_" + Date.now();
+
+  const script = document.createElement("script");
+
+  const timeout = setTimeout(function() {
+    limpiar();
+    mensaje.textContent = "La búsqueda tardó demasiado. Intentá nuevamente.";
+  }, 15000);
+
+  function limpiar() {
+    clearTimeout(timeout);
+    delete window[callback];
+    script.remove();
+  }
+
+  window[callback] = function(datos) {
+    limpiar();
+
+    if (datos.error) {
+      mensaje.textContent = datos.error;
+      return;
+    }
+
+    mostrarPokemon(datos);
+    mensaje.textContent = "Pokémon encontrado correctamente.";
+  };
+
+  script.onerror = function() {
+    limpiar();
+    mensaje.textContent = "No se pudo conectar con el servidor.";
+  };
+
+  script.src = API_URL +
+    "?action=pokemon&nombre=" + encodeURIComponent(nombre) +
+    "&callback=" + callback;
+
+  document.body.appendChild(script);
+}
+
+function mostrarPokemon(p) {
+  const resultado = document.getElementById("resultado");
+
+  const tipos = p.tipos.map(function(tipo) {
+    return `<span class="tipo">${escapar(tipo)}</span>`;
+  }).join("");
+
+  const habilidades = p.habilidades.map(function(habilidad) {
+    return escapar(habilidad);
+  }).join(", ");
+
+  const estadisticas = p.stats.map(function(stat) {
+    return `<div class="dato">
+      <strong>${escapar(stat.nombre)}</strong>
+      ${stat.valor}
+    </div>`;
+  }).join("");
+
+  resultado.innerHTML = `
+    <div class="pokemon-card">
+      <img src="${escapar(p.imagen || "")}" alt="${escapar(p.nombre)}">
+
+      <div>
+        <div class="numero">N.º ${p.id}</div>
+
+        <h2 class="nombre">${escapar(p.nombre)}</h2>
+
+        <div class="tipos">${tipos}</div>
+
+        <p class="descripcion">${escapar(p.descripcion)}</p>
+
+        <div class="datos">
+          <div class="dato">
+            <strong>Altura</strong>
+            ${p.altura} m
+          </div>
+
+          <div class="dato">
+            <strong>Peso</strong>
+            ${p.peso} kg
+          </div>
+
+          <div class="dato">
+            <strong>Experiencia base</strong>
+            ${p.experiencia}
+          </div>
+
+          <div class="dato">
+            <strong>Habilidades</strong>
+            ${habilidades}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:25px">Estadísticas</h3>
+
+    <div class="datos">${estadisticas}</div>
+  `;
+
+  resultado.style.display = "block";
+}
+
+function escapar(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, function(caracter) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[caracter];
+  });
+}
+
+document.getElementById("busqueda").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    buscarPokemon();
+  }
+});
+
+</script>
+
+</body>
+</html>
